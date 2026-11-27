@@ -137,6 +137,7 @@ JUST_API void ecsChangeArchetype(EntityID ENTITY, ArchetypeID TARGET_ARCHETYPE);
  * @brief : Used to register a component
  * @param SIZE : How big is the component type in bytes (including padding if any)
  * @warning : There is a limit to how many components can be registered
+ * @warning : This changes the archetype
  * @see MAX_COMPONENT_COUNT : for how many components can be registered
  * @return : a handle to the component
  */
@@ -186,6 +187,7 @@ JUST_API void ecsSetComponent(EntityID ENTITY, ComponentID COMPONENT, const void
  */
 JUST_API static inline bool ecsHasComponent(EntityID ENTITY, ComponentID COMPONENT)
 { return ecsGetComponent(ENTITY, COMPONENT) != NULL; }
+
 
 // - - - Archetype - - -
 

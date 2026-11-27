@@ -6135,13 +6135,13 @@ JUST_API size_t justTestRunAll(void)
     }
   }
 
-  JUST_LOG_INFO("\n==================================================");
+  JUST_LOG_INFO("==================================================");
   JUST_LOG_INFO("                  TEST SUMMARY                    ");
   JUST_LOG_INFO("==================================================");
   JUST_LOG_INFO(" Total Executed : %zu", totalTests);
   JUST_LOG_INFO(" Passed         : %zu", passedTests);
   
-  if (skippedTests > 0) JUST_LOG_WARNING(" Skipped        : %zu", skippedTests);
+  if (skippedTests > 0) JUST_LOG_WARNING(" Skipped      : %zu", skippedTests);
   if (failedTests  > 0) JUST_LOG_ERROR(" Failed         : %zu", failedTests);
   if (crashedTests > 0) JUST_LOG_ERROR(" Crashed        : %zu", crashedTests);
 
