@@ -56,6 +56,10 @@ ifeq ($(DETECTED_OS),Windows)
   KERNEL_OBJS := $(patsubst %.c, $(BUILD_DIR)/%.o, $(KERNEL_SRCS))
   TEST_OBJS   := $(patsubst %.c, $(BUILD_DIR)/%.o, $(TEST_SRCS))
   ALL_OBJS    := $(patsubst %.c, $(BUILD_DIR)/%.o, $(ALL_SRCS))
+  RINY_INC_DIR:= $(PLUGIN_DIR)/RinyTenderer/include
+  CGLM_INC_DIR:= # $(PLUGIN_DIR)/RinyTenderer/vendor/cglm/include)
+  RINY_DRIVER_OBJ:= $(BUILD_DIR)/$(SRC_DIR)/kernel/drivers/displayDrivers/rinyTendererDriver.o
+  $(RINY_DRIVER_OBJ): CPPFLAGS += -I$(RINY_INC_DIR) $(if $(CGLM_INC_DIR),-I$(CGLM_INC_DIR),)
 
   # Windows uses .exe and .dll extensions
   MAIN_BINS   := $(patsubst $(SRC_DIR)/%.c, $(BIN_DIR)/%.exe, $(MAIN_SRCS))
@@ -154,6 +158,11 @@ MAIN_OBJS   := $(patsubst %.c, $(BUILD_DIR)/%.o, $(MAIN_SRCS))
 KERNEL_OBJS := $(patsubst %.c, $(BUILD_DIR)/%.o, $(KERNEL_SRCS))
 TEST_OBJS   := $(patsubst %.c, $(BUILD_DIR)/%.o, $(TEST_SRCS))
 ALL_OBJS    := $(patsubst %.c, $(BUILD_DIR)/%.o, $(ALL_SRCS))
+
+RINY_INC_DIR:= $(PLUGIN_DIR)/RinyTenderer/include
+CGLM_INC_DIR:= # $(PLUGIN_DIR)/RinyTenderer/vendor/cglm/include)
+RINY_DRIVER_OBJ:= $(BUILD_DIR)/$(SRC_DIR)/kernel/drivers/displayDrivers/rinyTendererDriver.o
+$(RINY_DRIVER_OBJ): CPPFLAGS += -I$(RINY_INC_DIR) $(if $(CGLM_INC_DIR),-I$(CGLM_INC_DIR),)
 
 MAIN_BINS   := $(patsubst $(SRC_DIR)/%.c, $(BIN_DIR)/%, $(MAIN_SRCS))
 TEST_BINS   := $(patsubst $(TEST_DIR)/%.c, $(BIN_DIR)/tests/%, $(TEST_SRCS))

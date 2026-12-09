@@ -3,13 +3,6 @@
 #include <justLibrary.h>
 #include <stdint.h>
 
-/// @brief : Every plugin has to declare this manifest
-typedef struct enginePluginManifest
-{
-  const char* name;     ///< The name of the plugin 
-  const char* author;   ///< The name of the author
-  uint32_t    version;  ///< The version of the plugin
-} PluginManifest;
 
 /// @brief : A plugin id
 typedef uint32_t PluginHandle;
@@ -19,7 +12,6 @@ typedef uint32_t PluginHandle;
 typedef struct enginePlugin
 {
   char            path[256];      ///< Where is this shared library (.so)
-  PluginManifest  manifest;       ///< Plugin info
   void*           soHandle;       ///< Shared object handle 
 } Plugin;
 
@@ -32,11 +24,10 @@ JUST_API void pluginManagerShutdown(void);
 /**
  * @brief ; Register a plugin
  * @param PATH : Where is this plugin (filepath, relative to CWD of the executable)
- * @param MANIFEST : The plugin manifest
  * @return : The handle of the plugin
  * @warning : Crashes on NULL path
 */
-JUST_API PluginHandle pluginManagerRegisterPlugin(const char* PATH, PluginManifest MANIFEST);
+JUST_API PluginHandle pluginManagerRegisterPlugin(const char* PATH);
 
 /**
  * @brief : Loads a plugin, or if previously loaded reloads it. The .so is copied into a temporary directory, so the developer is free to rewrite the original .so while the engine is running, compile and call load again
@@ -57,14 +48,6 @@ JUST_API Plugin* pluginManagerGetPlugins(void);
  * @return : A pointer to the plugin, or NULL if not found
 */
 JUST_API Plugin* pluginManagerGetPlugin(PluginHandle HANDLE);
-
-/**
- * @brief : Search the plugin by its name
- * @param NAME : The name of the plugin
- * @warning : Nothing stops multiple plugins to have the same name, the first one found is returned.
- * @return : Pointer to the plugin, or NULL if not found
-*/
-JUST_API Plugin* pluginManagerGetPluginByName(const char* NAME);
 
 /**
  * @brief : Find a symbol from the plugin, (functions)

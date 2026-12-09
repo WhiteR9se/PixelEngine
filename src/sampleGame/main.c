@@ -1,3 +1,6 @@
+#include "justLibrary.h"
+#include "kernel/drivers/displayDriver.h"
+#include "kernel/pluginManager.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -10,7 +13,7 @@ typedef struct { float hp, maxHp; } Health;
 typedef struct { float radius; } Collider;
 
 #define ENTITY_COUNT 1000000
-#define FRAME_COUNT  300
+#define FRAME_COUNT  3000
 
 
 void moveCall(ECSSystemView* view) 
@@ -76,9 +79,24 @@ int main(int argc, char** argv)
 
   printf("[BENCHMARK] Running main loop (%d frames)...\n", FRAME_COUNT);
 
+  // - - - Get the window up
+  justMemorySetLimit(1024 * 1024, "PLUGINS");
+  pluginManagerInit();
+  displayDriverSetRinyTenderer();
+  DisplayDriverConfig config = 
+  {
+    .title = "Hello",
+    .width = 20,
+    .height = 20,
+    .fullscreen = true
+  };
+  const DisplayDriverAPI* api = displayDriverGetAPI();
+  api->init(&config);
+
   // 4. Main Simulation Loop (This is where `perf` will spend 99% of its time)
   for (int frame = 0; frame < FRAME_COUNT; ++frame)
   {
+    api->beginFrame();
     // A. Iterate Query/System across matching entities
     ecsRunSystem(&moveSystem);
 
@@ -98,12 +116,15 @@ int main(int argc, char** argv)
         ecsChangeArchetype(entities[targetIdx], moveArch);
       }
     }
+    api->endFrame();
   }
 
   printf("[BENCHMARK] Shutting down...\n");
   free(entities);
   ecsDestroySystem(&moveSystem);
   ecsShutdown();
+  api->shutdown();
+  pluginManagerShutdown();
 
   return 0;
 }

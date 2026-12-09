@@ -52,14 +52,13 @@ JUST_API void pluginManagerShutdown(void)
   JUST_LOG_INFO("[PLUGIN MANAGER] : Plugin Manager shut down");
 }
 
-JUST_API PluginHandle pluginManagerRegisterPlugin(const char* PATH, PluginManifest MANIFEST)
+JUST_API PluginHandle pluginManagerRegisterPlugin(const char* PATH)
 {
   JUST_ASSERT_DEBUG_MESSAGE(init, "[PLUGIN MANAGER] : Cannot call register before init is called");
   JUST_ASSERT_DEBUG_MESSAGE(PATH != NULL, "[PLUGIN MANAGER] : Cannot open NULL PATH");
 
-  Plugin* plug = JUST_DARRAY_EMPLACE(&plugins, Plugin);
-  plug->manifest = MANIFEST;
-  plug->soHandle = NULL;
+  Plugin* plug    = JUST_DARRAY_EMPLACE(&plugins, Plugin);
+  plug->soHandle  = NULL;
   snprintf(plug->path, sizeof(plug->path), "%s", PATH);
 
   PluginHandle handle = (PluginHandle)(justDynamicArraySize(&plugins) - 1);
@@ -131,24 +130,6 @@ JUST_API Plugin* pluginManagerGetPlugin(PluginHandle HANDLE)
   if (justDynamicArrayIsEmpty(&plugins)) return NULL;
 
   return (Plugin*) justDynamicArrayAt(&plugins, HANDLE);
-}
-
-JUST_API Plugin* pluginManagerGetPluginByName(const char* NAME)
-{
-  JUST_ASSERT_DEBUG(init);
-
-  size_t  count = justDynamicArraySize(&plugins);
-  Plugin* data  = JUST_DARRAY_DATA(&plugins, Plugin);
-
-  for (size_t i = 0; i < count; ++i)
-  {
-    if (data[i].manifest.name && strcmp(data[i].manifest.name, NAME) == 0)
-    {
-      return &data[i];
-    }
-  }
-
-  return NULL;
 }
 
 JUST_API void* pluginManagerGetSymbol(PluginHandle HANDLE, const char* SYMBOL_NAME)

@@ -6,21 +6,12 @@ JustTestResult testPluginSystem(void)
   pluginManagerInit();
   justMemorySetLimit(1024 * 1024, "PLUGINS");
 
-  PluginManifest manifest = 
-    {
-      .author  = "asher",
-      .name    = "fib",
-      .version = 1
-    };
-  PluginHandle handle = pluginManagerRegisterPlugin("bin/debug/plugins/libFib.so", manifest);
+  PluginHandle handle = pluginManagerRegisterPlugin("bin/debug/plugins/libFib.so");
   JUST_EXPECT_NOT_TO_BE(INVALID_PLUGIN_HANDLE, handle);
 
   Plugin* fromHandle = pluginManagerGetPlugin(handle);
-  Plugin* fromName   = pluginManagerGetPluginByName("fib");
 
   JUST_EXPECT_TO_BE_NOT_NULL(fromHandle);
-  JUST_EXPECT_TO_BE_NOT_NULL(fromName);
-  JUST_EXPECT_TO_BE(fromHandle, fromName);
   JUST_EXPECT_TO_BE_TRUE(pluginManagerLoadPlugin(handle));
 
   typedef int (*FibFunc)(int);

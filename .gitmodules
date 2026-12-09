@@ -1,0 +1,3 @@
+[submodule "plugins/RinyTenderer"]
+	path = plugins/RinyTenderer
+	url = https://github.com/Asher-Ul-Haque/RinyTenderer
