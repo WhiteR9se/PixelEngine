@@ -99,8 +99,6 @@ static bool rinyDriverInit(const DisplayDriverConfig* CONFIG)
 static void rinyDriverBeginFrame(void) 
 {
   if (!gRiny.initialized)   return;
-  if (gRiny.termUpdateSize) gRiny.termUpdateSize();
-  if (gRiny.frameResize)    gRiny.frameResize(&gRiny.mainFrame);
 
   gRiny.frameClear(&gRiny.mainFrame, gRiny.clearColor);
   gRiny.frameOpen = true;
