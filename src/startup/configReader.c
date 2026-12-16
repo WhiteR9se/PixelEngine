@@ -73,11 +73,15 @@ static void parseQuotedSlice(const char* BUF, size_t START, size_t END, const ch
     e--;
   }
 
-  size_t len = e - s + 1;
-  char*  ptr = JUST_MALLOC_TAGGED(len, "CONFIG");
+  size_t sliceLen = e - s;
+  char*  ptr      = JUST_MALLOC_TAGGED(sliceLen + 1, "CONFIG");
   JUST_ASSERT_DEBUG_MESSAGE(ptr != NULL, "[CONFIG READER] : Memory allocation failed");
-  strncpy((char*) &BUF[s], ptr, len);
-  ptr[len - 1] = '\0';
+
+  if (sliceLen > 0)
+  {
+    memcpy(ptr, &BUF[s], sliceLen);
+  }
+  ptr[sliceLen] = '\0';
 
   *OUT_PTR = ptr;
 }

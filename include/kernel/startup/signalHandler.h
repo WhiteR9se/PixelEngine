@@ -32,7 +32,7 @@ JUST_LOCAL void signalIntRegister(SignalCallback CALLBACK);
  * @param CALLBACK : Pointer to the function to be run
  * @warn : Asserts if no more space for callbacks
 */
-JUST_LOCAL void signalWinchRegister(SignalCallback CALLBACK);
+JUST_LOCAL void signalTermRegister(SignalCallback CALLBACK);
 
 /**
  * @brief : Handle all the signals
